@@ -134,7 +134,7 @@ type webpImage struct {
 	// in the file and how many bytes they take.
 	start, length int64
 
-	// lossless is the memory [vp8lBytes] estimates for the lossless
+	// lossless is the memory vp8lBytes estimates for the lossless
 	// bitstream: the image's own, or a lossy image's alpha.
 	lossless int64
 }
@@ -284,7 +284,7 @@ func webpLossyBytes(cfg image.Config, frame int64, alpha bool) int64 {
 	return n
 }
 
-// webpAlphaBytes returns the memory [vp8lBytes] estimates for the alpha of an
+// webpAlphaBytes returns the memory vp8lBytes estimates for the alpha of an
 // image of the given size, read from the ALPH chunk payload r, and 0 for alpha
 // stored any other way. The error is r's when r ends first, or errVP8L.
 func webpAlphaBytes(r io.Reader, size image.Point) (bytes int64, err error) {

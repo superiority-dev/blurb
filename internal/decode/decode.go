@@ -52,7 +52,7 @@ func Small(r io.Reader, info header.Info) (small *image.RGBA, alpha bool, err er
 }
 
 // shrink scales canvas to fit inside maxSide by maxSide, keeping its aspect
-// ratio, into an *image.RGBA, with img drawn at frame's place on it and
+// ratio, into an [*image.RGBA], with img drawn at frame's place on it and
 // transparent around it.
 func shrink(img image.Image, frame, canvas image.Rectangle) *image.RGBA {
 	w, h := maxSide, max(1, maxSide*canvas.Dy()/canvas.Dx())

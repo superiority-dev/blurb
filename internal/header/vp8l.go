@@ -177,7 +177,7 @@ var (
 // without its color cache.
 var vp8lAlphabets = [vp8lCodes]int{vp8lLiterals + vp8lLengths, vp8lLiterals, vp8lLiterals, vp8lLiterals, vp8lDistances}
 
-// errVP8L is the error a [vp8lReader] holds for a bitstream x/image's decoder
+// errVP8L is the error a vp8lReader holds for a bitstream x/image's decoder
 // rejects.
 var errVP8L = errors.New("header: invalid lossless bitstream")
 
@@ -366,7 +366,7 @@ func (r *vp8lReader) readCode(code *vp8lCode, alphabet int, kept bool) (bytes in
 
 // skipPixels reads past n pixels coded by group, as per RFC 9649 section
 // 3.6.2, and returns the largest group index their literals hold. It sets used
-// as [vp8lReader.readSubImage] does, and used[0] for a color cache lookup.
+// as vp8lReader.readSubImage does, and used[0] for a color cache lookup.
 func (r *vp8lReader) skipPixels(group *[vp8lCodes]vp8lCode, n int64, used []bool) int {
 	green, red, blue, alpha, distance := &group[0], &group[1], &group[2], &group[3], &group[4]
 
@@ -528,7 +528,7 @@ func (c *vp8lCode) next(r *vp8lReader) int {
 	return 0
 }
 
-// vp8lImageBytes returns the memory [vp8lBytes] estimates for the bitstream
+// vp8lImageBytes returns the memory vp8lBytes estimates for the bitstream
 // of a VP8L chunk, read from r, which starts with the bitstream's header.
 func vp8lImageBytes(r io.ByteReader) (bytes int64, err error) {
 	header := vp8lReader{r: r}

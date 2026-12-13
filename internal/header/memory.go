@@ -16,7 +16,7 @@ func modelDecodeBytes(cfg image.Config) int64 {
 }
 
 // decodeBytes is the memory decoding a w by h image holds at perPixel bytes a
-// pixel, or math.MaxInt64 if that exceeds it.
+// pixel, or [math.MaxInt64] if that exceeds it.
 func decodeBytes(w, h int, perPixel float64) int64 {
 	n := math.Ceil(float64(w) * float64(h) * perPixel)
 	if n >= math.MaxInt64-decodeOverhead {

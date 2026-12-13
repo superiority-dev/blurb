@@ -303,7 +303,7 @@ func checkPoints(t *testing.T, got, want map[string]map[string]float64) {
 	}
 }
 
-// decodeBytes returns the memory header.Read estimates data needs to decode.
+// decodeBytes returns the memory [header.Read] estimates data needs to decode.
 func decodeBytes(t *testing.T, data []byte) float64 {
 	t.Helper()
 

@@ -191,7 +191,7 @@ func TestHashPostBytes(t *testing.T) {
 func TestHashPostLimits(t *testing.T) {
 	photo := testimage.GradientJPEG(t, 300, 200)
 
-	// photo's estimate, from header.Read.
+	// photo's estimate, from [header.Read].
 	const photoDecodeBytes = 1_143_424
 
 	cases := []struct {
@@ -365,7 +365,7 @@ func TestHashPostBodyErrors(t *testing.T) {
 }
 
 // FuzzHashPost requires each answer to POST /hash to be JSON and none to be a
-// 500, which is the status of a recovered panic and of an error [classify] has
+// 500, which is the status of a recovered panic and of an error classify has
 // no case for.
 func FuzzHashPost(f *testing.F) {
 	jpegBytes := testimage.GradientJPEG(f, 30, 20)

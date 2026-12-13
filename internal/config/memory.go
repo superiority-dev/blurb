@@ -47,7 +47,7 @@ func SoftMemoryLimit(limit int64, source string) int64 {
 }
 
 // memoryLimit is [MemoryLimit] for a runtime limit of gomemlimit bytes. A
-// gomemlimit of math.MaxInt64 means none; fsys is a file system rooted at /.
+// gomemlimit of [math.MaxInt64] means none; fsys is a file system rooted at /.
 func memoryLimit(gomemlimit int64, fsys fs.FS) (limit int64, source string) {
 	cgroupLimit, cgroupSource, ok := cgroupMemoryLimit(fsys)
 

@@ -110,7 +110,7 @@ func WebPChunk(fourCC string, payload []byte) []byte {
 }
 
 // putUint24 writes v into b as a little-endian 24-bit field, as
-// binary.LittleEndian.PutUint32 does for 32 bits.
+// [binary.LittleEndian]'s PutUint32 does for 32 bits.
 func putUint24(b []byte, v int) {
 	b[0], b[1], b[2] = byte(v), byte(v>>8), byte(v>>16)
 }

@@ -306,7 +306,7 @@ func TestSmallUnsupportedFeature(t *testing.T) {
 
 // FuzzSmall requires each error from [Small] to match [header.ErrUnreadable]
 // or be an [*header.UnsupportedFeatureError], and each image it returns to
-// have [maxSide] as its longer side and its source's aspect ratio.
+// have maxSide as its longer side and its source's aspect ratio.
 func FuzzSmall(f *testing.F) {
 	src := testimage.Gradient(30, 20)
 	jpegBytes := testimage.EncodeJPEG(f, src)
@@ -382,7 +382,7 @@ func TestHasAlpha(t *testing.T) {
 	}
 }
 
-// maxFuzzPixels is the most pixels of an image [FuzzSmall] decodes, so that
+// maxFuzzPixels is the most pixels of an image FuzzSmall decodes, so that
 // each input decodes quickly.
 const maxFuzzPixels = 1 << 16
 

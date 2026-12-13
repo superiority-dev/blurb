@@ -128,7 +128,7 @@ type jpegFrame struct {
 // jpegReader reads a JPEG from r, walking its segments by their lengths, and
 // fails with errJPEGScans at a scan past jpegMaxScans or with errJPEGLateApp.
 // It reads on unchecked past the EOI marker. Once it fails it must not be read
-// again, so [Read] wraps it in a readers.Sticky.
+// again, so [Read] wraps it in a [readers.Sticky].
 type jpegReader struct {
 	r io.Reader
 

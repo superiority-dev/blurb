@@ -83,8 +83,9 @@ func TestVP8LBytes(t *testing.T) {
 		err    error
 	}{
 		{
-			// A group's trees beside their nodes, 2,680 bytes and a quarter
-			// and 16 more, and five trees of one node, 8 bytes and 18 more.
+			// A group's trees beside their nodes, 2,680 bytes plus a quarter
+			// of that and 16 more, and five trees of one node, each 8 bytes and
+			// 18 more.
 			name:   "one group",
 			w:      1,
 			h:      1,

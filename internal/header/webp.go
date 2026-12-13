@@ -157,7 +157,7 @@ type webpSplice struct {
 
 // scanWebP walks the chunks of the WebP file r holds up to the image data
 // that decodes, an animation's first frame's in an animated file. canvas is
-// the file's size, which a still image's alpha is decoded at. The error is r's
+// the file's size, at which a still image's alpha decodes. The error is r's
 // when r ends before the image data, or [ErrUnreadable] or errVP8L for a
 // malformed file.
 func scanWebP(r io.Reader, canvas image.Point) (webpImage, error) {

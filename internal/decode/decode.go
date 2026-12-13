@@ -17,8 +17,8 @@ const maxSide = thumbhash.MaxSize
 
 // Small decodes the image r holds, which [header.Read] returned info for,
 // scaled to fit inside [thumbhash.MaxSize] on a side and turned upright. The
-// alpha result reports whether any of it may be transparent. It returns
-// [header.DecodeError]'s error for an image that does not decode, and
+// alpha result reports whether any of it may be transparent. It returns the
+// error [header.DecodeError] returns for an image that does not decode, and
 // [header.ErrUnreadable] for one with no pixels.
 func Small(r io.Reader, info header.Info) (small *image.RGBA, alpha bool, err error) {
 	img, _, err := image.Decode(r)

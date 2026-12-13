@@ -47,7 +47,7 @@ func pngInterlaced(b []byte) bool {
 // the first IDAT, which PNG-3 puts after any eXIf or tRNS chunk, and returns
 // the orientation in the first eXIf chunk whose CRC and TIFF header are
 // valid, and whether a tRNS chunk is present. A walk that ends before IDAT
-// reports one.
+// reports a tRNS chunk present.
 func scanPNG(r io.Reader) (Orientation, bool) {
 	orientation := OrientationNormal
 

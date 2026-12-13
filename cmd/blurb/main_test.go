@@ -28,8 +28,8 @@ import (
 // deadline, serve the probes outside the prefix, and stop cleanly when its
 // context ends, logging its shutdown timeout in nanoseconds.
 func TestRunServes(t *testing.T) {
-	// A soft memory limit of 64 MiB, as GOMEMLIMIT sets it, below any cgroup
-	// limit a test machine sets.
+	// A soft memory limit of 64 MiB, as GOMEMLIMIT sets it. The test needs a
+	// machine whose cgroup memory limit, if it has one, is 64 MiB or more.
 	defer debug.SetMemoryLimit(debug.SetMemoryLimit(64 << 20))
 
 	ctx, cancel := context.WithCancel(context.Background())

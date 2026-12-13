@@ -180,8 +180,8 @@ func TestRecoverPanicsWritten(t *testing.T) {
 			rec := httptest.NewRecorder()
 
 			defer func() {
-				if e := recover(); e != http.ErrAbortHandler {
-					t.Errorf("recovered %v, want http.ErrAbortHandler", e)
+				if err := recover(); err != http.ErrAbortHandler {
+					t.Errorf("recovered %v, want http.ErrAbortHandler", err)
 				}
 
 				if rec.Body.String() != tc.body {
@@ -211,8 +211,8 @@ func TestRecoverPanicsAbortHandler(t *testing.T) {
 	}))
 
 	defer func() {
-		if e := recover(); e != http.ErrAbortHandler {
-			t.Errorf("recovered %v, want http.ErrAbortHandler", e)
+		if err := recover(); err != http.ErrAbortHandler {
+			t.Errorf("recovered %v, want http.ErrAbortHandler", err)
 		}
 	}()
 

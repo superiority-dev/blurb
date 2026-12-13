@@ -167,19 +167,19 @@ func recoverPanics(logger *slog.Logger) middleware {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			defer func() {
-				e := recover()
-				if e == nil {
+				err := recover()
+				if err == nil {
 					return
 				}
 
-				if e == http.ErrAbortHandler {
-					panic(e)
+				if err == http.ErrAbortHandler {
+					panic(err)
 				}
 
 				logger.ErrorContext(
 					r.Context(),
 					"panic",
-					slog.Any("panic_value", e),
+					slog.Any("panic_value", err),
 					slog.String(logKeyRequestID, requestIDFrom(r.Context())),
 				)
 

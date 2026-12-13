@@ -35,7 +35,7 @@ func MemoryLimit() (limit int64, source string) {
 }
 
 // SoftMemoryLimit returns the soft memory limit to set for a memory limit of
-// limit bytes from source: limit less softMemoryLimitHeadroomPercent percent.
+// limit bytes from source: limit less 10 percent.
 // It returns 0, leaving the runtime's soft limit alone, when limit came from
 // GOMEMLIMIT or is 0.
 func SoftMemoryLimit(limit int64, source string) int64 {

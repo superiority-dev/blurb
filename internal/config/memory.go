@@ -13,7 +13,7 @@ import (
 
 // noCgroupLimit is where cgroup v1 values stop being a limit: cgroup v1
 // reports MaxInt64 rounded down to the page size when none is set.
-const noCgroupLimit = 1 << 62
+const noCgroupLimit = 1 << 62 // 4 EiB
 
 // cgroupFields is the field count of a proc/self/cgroup line: the
 // hierarchy ID, the controllers and the cgroup's path.

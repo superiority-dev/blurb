@@ -101,7 +101,7 @@ func Load(lookup func(string) (string, bool)) (Config, error) {
 		FollowRedirects:       env.bool("FOLLOW_REDIRECTS", true),
 		AllowPrivateAddresses: env.bool("ALLOW_PRIVATE_ADDRESSES", false),
 		FetchTimeout:          env.positiveDuration("FETCH_TIMEOUT", 5*time.Second),
-		MaxDownloadBytes:      env.bytes("MAX_DOWNLOAD_BYTES", 128<<20),
+		MaxDownloadBytes:      env.bytes("MAX_DOWNLOAD_BYTES", 128<<20), // 128 MiB
 		MaxPixels:             env.megapixels("MAX_MEGAPIXELS", 50*megapixel),
 		MaxConcurrentDecodes:  int(env.count("MAX_CONCURRENT_DECODES", 0, maxConcurrentDecodesLimit)),
 		MaxWaitingRequests:    int(env.count("MAX_WAITING_REQUESTS", unsetWaiting, maxWaitingRequestsLimit)),

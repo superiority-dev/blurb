@@ -49,7 +49,8 @@ var (
 	// waitBuckets are the decode wait histogram's bounds, in seconds.
 	waitBuckets = []float64{0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1, 2.5, 5, 10}
 
-	// estimateBuckets are the estimate histogram's bounds, in bytes.
+	// estimateBuckets are the estimate histogram's bounds in bytes: 1, 4, 16,
+	// 64 and 256 MiB, and 1 GiB.
 	estimateBuckets = []float64{1 << 20, 4 << 20, 16 << 20, 64 << 20, 256 << 20, 1 << 30}
 )
 

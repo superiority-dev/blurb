@@ -156,10 +156,10 @@ const (
 // The heap's rounding of an allocation, as per the Go runtime's size classes.
 const (
 	// heapMaxSmall is the largest allocation a size class holds.
-	heapMaxSmall = 32 << 10
+	heapMaxSmall = 32 << 10 // 32 KiB
 
 	// heapPage is the unit a larger allocation is rounded up to.
-	heapPage = 8 << 10
+	heapPage = 8 << 10 // 8 KiB
 )
 
 // vp8lCodeLengthOrder is the order a normal code's code length code lengths

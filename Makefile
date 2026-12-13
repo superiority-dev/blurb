@@ -1,8 +1,8 @@
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -ec
 
-GOLANGCI_LINT ?= go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
-GOVULNCHECK   ?= go run golang.org/x/vuln/cmd/govulncheck@v1.9.0
+GOLANGCI_LINT ?= go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+GOVULNCHECK   ?= go run golang.org/x/vuln/cmd/govulncheck@v1.11.0
 ACTIONLINT    ?= go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 
 RACE ?= 1

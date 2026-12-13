@@ -15,6 +15,9 @@ import (
 // maxSide bounds the placeholder's width and height, in pixels.
 const maxSide = 10
 
+// rgbaChannels is the bytes of one [image.RGBA] pixel in Pix: R, G, B and A.
+const rgbaChannels = 4
+
 // ErrEmpty is returned for an image with no pixels.
 var ErrEmpty = errors.New("lqip: empty image")
 
@@ -40,7 +43,7 @@ func DataURI(img *image.RGBA) (string, error) {
 		for ox := range w {
 			x0, x1 := cells.Span(ox, w, b.Dx())
 
-			var sum [4]int
+			var sum [rgbaChannels]int
 
 			for y := y0; y < y1; y++ {
 				for x := x0; x < x1; x++ {

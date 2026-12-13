@@ -20,6 +20,10 @@ const (
 // maxRequestIDLen is the longest request id taken from a client.
 const maxRequestIDLen = 128
 
+// requestIDPrefixBytes is how many random bytes start a new request id,
+// written in hex.
+const requestIDPrefixBytes = 6
+
 var (
 	requestIDPrefix = newRequestIDPrefix()
 	requestCount    atomic.Uint64
@@ -102,7 +106,7 @@ func validRequestID(id string) bool {
 }
 
 func newRequestIDPrefix() string {
-	var b [6]byte
+	var b [requestIDPrefixBytes]byte
 	rand.Read(b[:])
 
 	return hex.EncodeToString(b[:]) + "-"

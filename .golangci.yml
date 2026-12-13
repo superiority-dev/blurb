@@ -15,12 +15,13 @@ linters:
     - copyloopvar
     - goconst
     - lll
+    - whitespace
   settings:
     govet:
       enable:
         - nilness
     errcheck:
-      # No error to act on: writes to output streams, closing a file only read.
+      # Unchecked: writes to output streams, and Close on files and read closers. After writing a file, check Close in the code.
       exclude-functions:
         - fmt.Fprint
         - fmt.Fprintf

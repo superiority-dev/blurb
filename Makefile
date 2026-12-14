@@ -54,3 +54,7 @@ site:
 	mkdir -p _site
 	cp -rf site/index.html site/style.css site/tryit.js site/images .github/blurb-dark.svg .github/blurb-light.svg "$$(go env GOROOT)/lib/wasm/wasm_exec.js" _site/
 	GOOS=js GOARCH=wasm go build -trimpath -ldflags=-s -o _site/blurb.wasm ./site
+	sed -i "s|\"blurb.wasm\"|\"blurb.wasm?v=$$(sha256sum _site/blurb.wasm | cut -c1-12)\"|" _site/tryit.js
+	for f in style.css tryit.js wasm_exec.js blurb-dark.svg blurb-light.svg; do \
+		sed -i "s|\"$$f\"|\"$$f?v=$$(sha256sum _site/$$f | cut -c1-12)\"|" _site/index.html; \
+	done

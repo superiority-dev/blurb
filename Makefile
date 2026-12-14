@@ -7,23 +7,25 @@ ACTIONLINT    ?= go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 
 RACE ?= 1
 
-.PHONY: check fmt vet lint test vuln fma lint-ci
+.PHONY: check fmt vet lint test vuln fma lint-ci site
 
 check: fmt vet lint lint-ci test vuln fma
 
 fmt:
 	@files=$$(go list -f '{{$$d:=.Dir}}{{range .GoFiles}}{{$$d}}/{{.}}{{"\n"}}{{end}}{{range .TestGoFiles}}{{$$d}}/{{.}}{{"\n"}}{{end}}{{range .XTestGoFiles}}{{$$d}}/{{.}}{{"\n"}}{{end}}{{range .IgnoredGoFiles}}{{$$d}}/{{.}}{{"\n"}}{{end}}' ./...); \
 	if [ -z "$$files" ]; then echo "gofmt: go list found no Go files"; exit 1; fi; \
-	out=$$(gofmt -l $$files); if [ -n "$$out" ]; then echo "gofmt:"; echo "$$out"; exit 1; fi
+	out=$$(gofmt -l $$files site); if [ -n "$$out" ]; then echo "gofmt:"; echo "$$out"; exit 1; fi
 
 vet:
 	go vet ./...
+	GOOS=js GOARCH=wasm go vet ./site
 
 lint:
 	$(GOLANGCI_LINT) run ./...
 
 test:
 	go test ./...
+	GOOS=js GOARCH=wasm go test -exec="$$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./site
 ifneq ($(RACE),0)
 	go test -race ./...
 else
@@ -47,3 +49,8 @@ fma:
 			echo "fma: none in $$pkg with $$target"; \
 		done; \
 	done
+
+site:
+	mkdir -p _site
+	cp -rf site/index.html site/style.css site/tryit.js site/images "$$(go env GOROOT)/lib/wasm/wasm_exec.js" _site/
+	GOOS=js GOARCH=wasm go build -trimpath -ldflags=-s -o _site/blurb.wasm ./site

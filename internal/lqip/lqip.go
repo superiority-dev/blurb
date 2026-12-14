@@ -63,8 +63,13 @@ func DataURI(img *image.RGBA) (string, error) {
 		}
 	}
 
+	return PNGDataURI(small)
+}
+
+// PNGDataURI returns img encoded as PNG, as a data URI.
+func PNGDataURI(img image.Image) (string, error) {
 	var buf bytes.Buffer
-	if err := png.Encode(&buf, small); err != nil {
+	if err := png.Encode(&buf, img); err != nil {
 		return "", err
 	}
 

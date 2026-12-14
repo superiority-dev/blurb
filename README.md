@@ -19,6 +19,10 @@ Two ways to use it:
   hash the image. blurb sends no CORS headers, so a page on another origin
   needs the CDN to add them.
 
+[Try it in your browser](https://superiority-dev.github.io/blurb/) on a sample
+or your own image. The page runs blurb's Go code compiled to WebAssembly, so
+your image is never uploaded.
+
 | Image | `lqip` | `thumbhash` | `blurhash` | `color` |
 |---|---|---|---|---|
 | <img src=".github/example.jpg" width="120" alt="A heron on a riverbank, reflected in the water"> | <img src=".github/example-lqip.png" width="120" alt="The lqip preview, scaled up"> | <img src=".github/example-thumbhash.png" width="120" alt="The ThumbHash, decoded"> | <img src=".github/example-blurhash.png" width="120" alt="The BlurHash, decoded"> | <img src=".github/example-color.png" width="120" alt="The image's average color"> |

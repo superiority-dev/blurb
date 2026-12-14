@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin-bottom: 0;
+}
+
+.samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.samples button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid #8884;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.samples button[aria-pressed="true"] {
+  outline: 2px solid #2f7de1;
+}
+
+.samples img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.drop {
+  display: block;
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border: 2px dashed #8888;
+  border-radius: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop.over {
+  border-color: #2f7de1;
+}
+
+.drop input {
+  display: none;
+}
+
+.private {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img,
+.tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--aspect, 4 / 3);
+  border-radius: 0.25rem;
+}
+
+figcaption {
+  font-weight: 600;
+}
+
+figcaption code {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+#lqip {
+  max-height: 4.5em;
+  overflow: hidden;
+}
+
+.error {
+  color: #d33;
+}

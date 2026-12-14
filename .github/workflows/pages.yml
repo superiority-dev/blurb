@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - site/**
+      - .github/blurb-*.svg
       - internal/**
       - go.mod
       - go.sum

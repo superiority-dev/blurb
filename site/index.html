@@ -8,27 +8,23 @@
 </head>
 <body>
 <header>
-  <h1>blurb</h1>
-  <p><a href="https://github.com/superiority-dev/blurb">blurb</a> is an HTTP service that returns image placeholders:
-    BlurHash, ThumbHash, LQIP and average color.
-    This page runs the same Go code in your browser, compiled to WebAssembly.</p>
+  <h1><picture><source media="(prefers-color-scheme: dark)" srcset="blurb-dark.svg"><img src="blurb-light.svg" alt="blurb"></picture></h1>
+  <p><a href="https://github.com/superiority-dev/blurb">blurb</a> is an HTTP service that returns image placeholders: BlurHash, ThumbHash, LQIP and average color. This page runs the same Go code in your browser, compiled to WebAssembly.</p>
 </header>
 
 <main>
   <section class="pick">
-    <h2>Pick an image</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp">
+      <span>Drop an image here, or click to choose one<small>JPEG, PNG, GIF or WebP</small></span>
+    </label>
+    <h2>or try one of these</h2>
     <div class="samples">
       <button type="button" data-src="images/heron.jpg"><img src="images/heron.jpg" alt="A heron on a riverbank"><span>JPEG</span></button>
       <button type="button" data-src="images/coin.png"><img src="images/coin.png" alt="An 1865 two cent coin"><span>PNG with transparency</span></button>
       <button type="button" data-src="images/rats.gif"><img src="images/rats.gif" alt="An animated disc of running rats"><span>Animated GIF</span></button>
       <button type="button" data-src="images/thylacine.webp"><img src="images/thylacine.webp" alt="A thylacine"><span>WebP</span></button>
     </div>
-
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp">
-      <span>Or drop your own image here, or click to choose one: JPEG, PNG, GIF or WebP.</span>
-    </label>
-    <p class="private">Your image stays in your browser: it is hashed on this page and never uploaded.</p>
   </section>
 
   <section class="result" id="result" hidden>

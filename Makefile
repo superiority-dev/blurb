@@ -52,5 +52,5 @@ fma:
 
 site:
 	mkdir -p _site
-	cp -rf site/index.html site/style.css site/tryit.js site/images "$$(go env GOROOT)/lib/wasm/wasm_exec.js" _site/
+	cp -rf site/index.html site/style.css site/tryit.js site/images .github/blurb-dark.svg .github/blurb-light.svg "$$(go env GOROOT)/lib/wasm/wasm_exec.js" _site/
 	GOOS=js GOARCH=wasm go build -trimpath -ldflags=-s -o _site/blurb.wasm ./site

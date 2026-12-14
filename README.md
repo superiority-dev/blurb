@@ -1,9 +1,26 @@
-# blurb
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/blurb-dark.svg">
+  <img src=".github/blurb-light.svg" width="260" alt="blurb">
+</picture>
+
+### Production-ready service for image placeholders
+
+*BlurHash, ThumbHash, LQIP or average color, from one HTTP request*
 
 [![CI](https://github.com/superiority-dev/blurb/actions/workflows/ci.yml/badge.svg)](https://github.com/superiority-dev/blurb/actions/workflows/ci.yml) [![Coverage](https://codecov.io/gh/superiority-dev/blurb/graph/badge.svg)](https://codecov.io/gh/superiority-dev/blurb)
 
-A production-ready service that turns an image into the placeholder you choose
-for a page to show while the image loads:
+[Try it](https://superiority-dev.github.io/blurb/) &nbsp;&middot;&nbsp; [Install](#install) &nbsp;&middot;&nbsp; [API](#api) &nbsp;&middot;&nbsp; [Configuration](#configuration)
+
+<img src=".github/readme-strip.png" width="766" alt="A heron photo, then its average color, LQIP, ThumbHash and BlurHash placeholders">
+
+</div>
+
+## About
+
+blurb turns an image into the placeholder you choose for a page to show while
+the image loads:
 [BlurHash](https://github.com/superiority-dev/blurhash),
 [ThumbHash](https://github.com/superiority-dev/thumbhash), LQIP or average color.
 
@@ -18,14 +35,6 @@ Two ways to use it:
   request for a URL the CDN has not cached yet waits for blurb to fetch and
   hash the image. blurb sends no CORS headers, so a page on another origin
   needs the CDN to add them.
-
-[Try it in your browser](https://superiority-dev.github.io/blurb/) on a sample
-or your own image. The page runs blurb's Go code compiled to WebAssembly, so
-your image is never uploaded.
-
-| Image | `lqip` | `thumbhash` | `blurhash` | `color` |
-|---|---|---|---|---|
-| <img src=".github/example.jpg" width="120" alt="A heron on a riverbank, reflected in the water"> | <img src=".github/example-lqip.png" width="120" alt="The lqip preview, scaled up"> | <img src=".github/example-thumbhash.png" width="120" alt="The ThumbHash, decoded"> | <img src=".github/example-blurhash.png" width="120" alt="The BlurHash, decoded"> | <img src=".github/example-color.png" width="120" alt="The image's average color"> |
 
 ```
 $ curl --data-binary @photo.jpg http://localhost:8080/hash

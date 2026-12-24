@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strings"
 	"testing"
 	"testing/synctest"
 	"time"
@@ -23,7 +24,8 @@ import (
 // TestMetrics requires each /hash request that reaches the image read to be
 // counted by format and outcome, each queue refusal by queue and reason, each
 // decode's estimate and wait to be recorded, the queues' counts and memory
-// limit to be observed, and the HTTP metrics to leave the probes out.
+// limit to be observed, and the HTTP metrics to carry the route /hash and to
+// leave the probes out.
 func TestMetrics(t *testing.T) {
 	reader := sdkmetric.NewManualReader()
 	meters := sdkmetric.NewMeterProvider(sdkmetric.WithReader(reader))
@@ -136,8 +138,12 @@ func TestMetrics(t *testing.T) {
 	})
 
 	var httpRequests float64
-	for _, count := range got["http.server.request.duration"] {
+	for attrs, count := range got["http.server.request.duration"] {
 		httpRequests += count
+
+		if !strings.Contains(attrs, "http.route=/hash") {
+			t.Errorf("http.server.request.duration has %s, want http.route=/hash", attrs)
+		}
 	}
 
 	if httpRequests != 6 {

@@ -22,7 +22,8 @@ const (
 	pathReadyz  = "/readyz"
 )
 
-// operationHash is the span name otelhttp gives each request the API serves.
+// operationHash is the operation name otelhttp requires for the API handler.
+// Its spans are named by method and route instead.
 const operationHash = "hash"
 
 // noStore is the maxAge that sends Cache-Control: no-store.
@@ -85,7 +86,9 @@ func NewHandler(
 	mux.HandleFunc("GET "+pathReadyz, ready.readyz)
 	mux.Handle(pathHealthz, refuse)
 	mux.Handle(pathReadyz, refuse)
-	mux.Handle("/", otelhttp.NewHandler(hashAPI, operationHash, otelhttp.WithMeterProvider(meters)))
+	mux.Handle("/", otelhttp.NewHandler(
+		hashAPI, operationHash, otelhttp.WithMeterProvider(meters), otelhttp.WithRouteTracking(),
+	))
 
 	return mux, nil
 }
@@ -102,7 +105,7 @@ func apiHandler(hashAPI *api, logger *slog.Logger) http.Handler {
 	mux.Handle(hashRoute, methodNotAllowed(http.MethodGet, http.MethodHead, http.MethodPost))
 	mux.HandleFunc("/", notFound)
 
-	return apiChain(hashAPI.requestIDHeader, logger)(mux)
+	return apiChain(hashAPI.requestIDHeader, logger)(otelhttp.RouteMiddleware(mux))
 }
 
 // parseOptions returns what the formats and extras parameters ask for.
